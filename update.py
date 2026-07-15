@@ -28,7 +28,7 @@ def index_pdf(uploaded_file):
     chunks = RecursiveCharacterTextSplitter(
         chunk_size=500, chunk_overlap=50
     ).split_documents(pages)
-    col = chromadb.Client().create_collection(name=f"doc_{len(chunks)}_{uploaded_file.size}")
+    col = chromadb.PersistentClient("abc").create_collection(name=f"doc_{len(chunks)}_{uploaded_file.size}")
     col.add(
         documents=[c.page_content for c in chunks],
         ids=[f"c{i}" for i in range(len(chunks))],
